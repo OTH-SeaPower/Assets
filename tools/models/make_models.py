@@ -1,4 +1,4 @@
-"""Builds both ROTHR sites as .obj models with one shared texture, in src/ROTHR/mod/rothr. Run by make_units.py.
+"""Builds both ROTHR sites as .obj models with one shared texture, in mods/rothr/rothr. Run by make_units.py.
 
 Laid out after the aerial photos in docs/Raytheon ROTHR data sheet (2004).pdf, with the sizes the Navy gave in the Federal
 Register of 25 May 1994 and 24 July 1995: 34 towers of 71 to 125 ft with 34 poles, and pairs of 19 ft poles. The spacing of
@@ -12,7 +12,7 @@ import math, os, random, struct, zlib
 UNIT = 67.2                      # metres in one unit of the game
 FT = 0.3048
 PAIRS, PAIR_STEP = 93, 2580 / 372   # a quarter of the real 372 pairs: a campaign keeps its land units only 740 m apart
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "ROTHR", "mod", "rothr")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "mods", "rothr", "rothr")
 
 # ---- Texture: 4 x 4 cells of 256 pixels
 
