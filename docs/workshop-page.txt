@@ -1,0 +1,39 @@
+[h1]Over The Horizon Pack[/h1]
+
+[i]Two buildings and a dream.[/i]
+
+Land-based radars that see ships and aircraft far beyond the horizon. First in the pack: the American [b]AN/TPS-71 ROTHR[/b].
+
+[b]The radar works in campaigns of the Dynamic Campaign Mod or Pacific 2027 only.[/b] In single missions its two sites are buildings to defend or to attack, and there is no radar to switch on.
+
+[h2]AN/TPS-71 ROTHR[/h2]
+[list]
+[*]Sees aircraft and ships from 500 to 1,600 nmi away, in a fixed 64° sector.
+[*]Sees [b]nothing[/b] closer than about 500 nmi. Layer your defenses accordingly.
+[*]Takes two sites, a transmitter and a receiver, 50 to 100 nmi apart. Lose either one and it goes blind, unless a spare receiver is in reach.
+[*]120 points and 7 days for both, in the Defences tab of a base whose side includes the US.
+[*]The direction is permanent, so aim well.
+[/list]
+
+[h2]What to expect[/h2]
+[list]
+[*]It tells you that something is there, not what it is. Contacts are unidentified, and their position is off by about 8 nmi by day and 14 at night.
+[*]It is at its best after sunset and at its weakest just before dawn.
+[*]Thunderstorms near the receiver, solar flares and magnetic storms all cost you reach. The forecast in the Intel window warns of the thunderstorms. Nothing warns of a flare.
+[*]At night only destroyers and larger stand out from the sea.
+[*]Submarines stay unseen.
+[/list]
+
+[h2]What you need[/h2]
+[list]
+[*][b]Keel[/b], the mod loader
+[*][b]Woodpecker[/b], which has the code
+[*][b]Dynamic Campaign Mod[/b] or [b]Pacific 2027[/b]
+[/list]
+Switch on both this pack and Woodpecker. Made for Sea Power 0.9.3.
+
+[h2]Before you remove it[/h2]
+Sell your radar sites in the campaign first. A saved campaign keeps naming them.
+
+[h2]Credits[/h2]
+Models, textures and unit files are made for this mod. MIT licence.

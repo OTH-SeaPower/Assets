@@ -1,6 +1,10 @@
 # Over The Horizon Pack for Sea Power: Naval Combat in the Missile Age
 
-Over-the-horizon radars for the mod Woodpecker. So far there is one, the AN/TPS-71 ROTHR.
+An asset pack of over-the-horizon radars to use with Woodpecker.
+
+Land Units:
+* AN/TPS-71 ROTHR Transmitter Array Installation
+* AN/TPS-71 ROTHR Receiver Array Installation
 
 ## AN/TPS-71 ROTHR
 
@@ -54,7 +58,7 @@ The tab says in plain words how it is now and hour by hour for the next day; the
   (white line: how far it would see without them).
 - Click an hour under the chart, or `Play` and `Now`. The mouse on the chart reads the place under it. Contacts stay where they are now.
 
-Where the model of the ionosphere comes from is in [Woodpecker's README](https://github.com/OTH-SeaPower/Code#where-the-model-comes-from).
+Where the model of the ionosphere comes from is in [Woodpecker's README](https://github.com/OTH-SeaPower/Code#where-the-data-model-comes-from).
 
 ## In this repository
 
