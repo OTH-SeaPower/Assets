@@ -19,6 +19,10 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "mods
 CELLS = ["steel", "white", "green", "concrete", "brick", "roof", "asphalt", "soil",
          "tan", "pipe", "dark", "burnt", "scorched", "gravel", "vent", "wire"]
 CELL, GRID = 256, 4
+BASE = {"steel": (150, 154, 156), "white": (205, 205, 200), "green": (58, 78, 52), "concrete": (150, 147, 140), "brick": (122, 76, 62),
+        "roof": (196, 194, 188), "asphalt": (92, 92, 92), "soil": (118, 96, 70), "tan": (172, 154, 124), "pipe": (164, 178, 184),
+        "dark": (34, 36, 38), "burnt": (38, 34, 31), "scorched": (62, 53, 44), "gravel": (142, 134, 120), "vent": (120, 124, 124), "wire": (92, 96, 100)}
+ROUGH = {"soil": 46, "scorched": 40, "gravel": 34, "asphalt": 16, "concrete": 18, "burnt": 34, "roof": 12, "brick": 10}
 
 def texture():
     rng = random.Random(1)
@@ -31,13 +35,9 @@ def texture():
         a, b = fx - i, fy - j
         p = lambda u, v: noise[v % k % n][u % k % n]
         return (p(i, j) * (1 - a) + p(i + 1, j) * a) * (1 - b) + (p(i, j + 1) * (1 - a) + p(i + 1, j + 1) * a) * b
-    base = {"steel": (150, 154, 156), "white": (205, 205, 200), "green": (58, 78, 52), "concrete": (150, 147, 140), "brick": (122, 76, 62),
-            "roof": (196, 194, 188), "asphalt": (92, 92, 92), "soil": (118, 96, 70), "tan": (172, 154, 124), "pipe": (164, 178, 184),
-            "dark": (34, 36, 38), "burnt": (38, 34, 31), "scorched": (62, 53, 44), "gravel": (142, 134, 120), "vent": (120, 124, 124), "wire": (92, 96, 100)}
-    rough = {"soil": 46, "scorched": 40, "gravel": 34, "asphalt": 16, "concrete": 18, "burnt": 34, "roof": 12, "brick": 10}
     rows = [bytearray(CELL * GRID * 3) for _ in range(CELL * GRID)]
     for c, name in enumerate(CELLS):
-        cx, cy, r = c % GRID * CELL, c // GRID * CELL, rough.get(name, 7)
+        cx, cy, r = c % GRID * CELL, c // GRID * CELL, ROUGH.get(name, 7)
         for y in range(CELL):
             row, coarse = rows[cy + y], [smooth(x, y, 32) for x in range(0, CELL, 4)]
             for x in range(CELL):
@@ -46,9 +46,10 @@ def texture():
                 elif name == "brick" and (y % 16 < 2 or (x + (y // 16 % 2) * 16) % 32 < 2): d += 34
                 elif name == "soil" and (x % 64 < 1 or y % 64 < 1): d += 26      # the wire mesh of the ground screen
                 elif name == "vent" and y % 16 < 7: d -= 46
+                elif name == "wall" and 88 < x < 168 and 70 < y < 166: d -= 0 if x in (127, 128) or y < 74 or y > 162 else 125      # a window
                 elif name in ("concrete", "roof") and (x % 128 < 2 or y % 128 < 2): d -= 26
                 i = (cx + x) * 3
-                for k in range(3): row[i + k] = max(0, min(255, int(base[name][k] + d)))
+                for k in range(3): row[i + k] = max(0, min(255, int(BASE[name][k] + d)))
     return rows
 
 def png(path, rows, width, channels):
@@ -67,7 +68,13 @@ length = lambda a: math.sqrt(a[0] ** 2 + a[1] ** 2 + a[2] ** 2)
 unit = lambda a: mul(a, 1 / length(a))
 mix = lambda a, b, t: add(a, mul(sub(b, a), t))
 
+def mtl(folder, name):
+    """For Blender and the like. The game skips the lines about it in the .obj and goes by the .ini."""
+    with open(os.path.join(folder, name + ".mtl"), "w", newline="\n") as f: f.write(f"newmtl {name}\nKd 1 1 1\nKs 0 0 0\nmap_Kd {name}.png\n")
+
 class Site:
+    material = "rothr"
+
     def __init__(self):
         self.faces, self.move = {}, None
 
@@ -139,7 +146,7 @@ class Site:
 
     def write(self, path, dx, dz):
         with open(path, "w", newline="\n") as f:
-            f.write("# Made by make_models.py\n")
+            f.write(f"# Made by make_models.py\nmtllib {self.material}.mtl\nusemtl {self.material}\n")
             n = 0
             for part, faces in self.faces.items():
                 f.write(f"o {part}\n")
@@ -177,14 +184,14 @@ def slab(s, x0, x1, z0, z1, cell, tile, rng, burns, top=GROUND):
             edge = [(x + r * size * wobble[k] * math.cos(-2 * math.pi * k / 14), top + y + i * .002, z + r * size * wobble[k] * math.sin(-2 * math.pi * k / 14)) for k in range(14)]
             for k in range(14): s.face("site_d", [(x, top + y + i * .002, z), edge[k], edge[(k + 1) % 14]], burn, [(.5, .5), (.2, .9), (.8, .9)])
 
-def building(s, rng, x, z, w, h, d, wall, vents, doors, pitched=False):
+def building(s, rng, x, z, w, h, d, wall, vents, doors, pitched=False, roof="white"):
     p, y = "site", GROUND
     if pitched:
         s.box(p, x, y, z, w, h, d, wall, "dark")
         rise, o = d * .16, .5
         for side in (1, -1):
             a, b = (x - side * (w / 2 + o), y + h - .15, z + side * (d / 2 + o)), (x + side * (w / 2 + o), y + h - .15, z + side * (d / 2 + o))
-            s.panel(p, a, sub(b, a), (0, rise, -side * (d / 2 + o)), "white", 8)
+            s.panel(p, a, sub(b, a), (0, rise, -side * (d / 2 + o)), roof, 8)
             g = x + side * w / 2
             s.face(p, [(g, y + h, z + side * d / 2), (g, y + h, z - side * d / 2), (g, y + h + rise * .97, z)], wall, [(0, 0), (1, 0), (.5, .3)])
     else:
@@ -341,6 +348,7 @@ def build():
     png(os.path.join(OUT, "rothr_spec.png"), [bytes((30, 30, 32, 70)) * 64] * 64, 64, 4)      # dull everywhere
     with open(os.path.join(OUT, "rothr_mat.ini"), "w", newline="\n") as f:
         f.write("[Shader]\nPath=Marmoset/Bumped Specular IBL\n\n[Textures]\n_MainTex=rothr/rothr.png\n_SpecTex=rothr/rothr_spec.png\n")
+    mtl(OUT, "rothr")
     sites = {}
     for name, make in (("tx", transmitter), ("rx", receiver)):
         s, shapes = make()

@@ -5,6 +5,8 @@ An asset pack of over-the-horizon radars to use with Woodpecker.
 Land Units:
 * AN/TPS-71 ROTHR Transmitter Array Installation
 * AN/TPS-71 ROTHR Receiver Array Installation
+* 29B6 Container Transmitter Installation
+* 29B6 Container Receiver Installation
 
 ## AN/TPS-71 ROTHR
 
@@ -58,14 +60,20 @@ The tab says in plain words how it is now and hour by hour for the next day; the
   (white line: how far it would see without them).
 - Click an hour under the chart, or `Play` and `Now`. The mouse on the chart reads the place under it. Contacts stay where they are now.
 
+## 29B6 Container
+
+The Russian over-the-horizon radar, for campaigns from 2013 on and sides that include Russia (`Soviet` in the campaigns' files, in 2027 too). It covers a sector of 240° from roughly 900 to 3,000 km. Its two sites stand 15 to 306 km (8 to 165 nmi) apart: the real ones were 300 km apart until 2018 and are 15 km apart since. Everything else works as for the ROTHR.
+
+The models follow satellite pictures and photos of the sites near Kovylkino, at real size but with fewer masts, so that they fit into a campaign's battles. The blind zone, the sensitivity and the price are estimates.
+
 Where the model of the ionosphere comes from is in [Woodpecker's README](https://github.com/OTH-SeaPower/Code#where-the-data-model-comes-from).
 
 ## In this repository
 
 | Path | What |
 |---|---|
-| `mods/rothr/` | The mod, ready to copy: units, sensor, texts, models, and `oth/rothr.ini`, which tells Woodpecker about the radar ([how](https://github.com/OTH-SeaPower/Code/blob/main/docs/radar-files.md)). No code |
-| `tools/models/` | `python tools/models/make_units.py` makes the models, their texture and the unit files. Change them there, not by hand |
+| `mods/rothr/` | The mod, ready to copy: units, sensor, texts, models, and `oth/*.ini`, which tell Woodpecker about the radars ([how](https://github.com/OTH-SeaPower/Code/blob/main/docs/radar-files.md)). No code |
+| `tools/models/` | `python tools/models/make_units.py` makes the ROTHR's models, texture and unit files, `make_container.py` the Container's. Change them there, not by hand. `view_in_blender.py` opens them in Blender |
 | `tools/deploy.ps1` | Copies the mod into the game, which has to be closed |
 
 What changed: [CHANGELOG.md](CHANGELOG.md).

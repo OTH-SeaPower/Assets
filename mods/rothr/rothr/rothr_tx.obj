@@ -1,4 +1,6 @@
 # Made by make_models.py
+mtllib rothr.mtl
+usemtl rothr
 o site
 v 2.775956 -0.029762 0.962915
 v 2.775956 -0.029762 0.337915
