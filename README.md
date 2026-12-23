@@ -1,4 +1,8 @@
-# AN/TPS-71 ROTHR for Sea Power: Naval Combat in the Missile Age
+# Over The Horizon Pack for Sea Power: Naval Combat in the Missile Age
+
+Over-the-horizon radars for the mod Woodpecker. So far there is one, the AN/TPS-71 ROTHR.
+
+## AN/TPS-71 ROTHR
 
 AN/TPS-71 is a Relocatable Over-The-Horizon Radar capable of detecting aircraft and ships at distances approaching 3000km (1,600 nmi) in a fixed 64° sector. The radar has a large blindspot that renders it unable to detect contacts at ranges within roughly 930km (500 nmi). Layer your defenses accordingly.
 

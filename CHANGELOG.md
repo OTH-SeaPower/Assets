@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- The ROTHR is a mod without code. It needs Woodpecker switched on beside it; saves stay good.
+- The mod is called Over The Horizon Pack, so that more radars can join the ROTHR.
+- It has no code any more. It needs Woodpecker switched on beside it; saves stay good.
 - In battles and missions both sites are installations without a radar of their own, like the game's COBRA DANE. The radar works in campaigns, as before.
 - MIT licence.
 
