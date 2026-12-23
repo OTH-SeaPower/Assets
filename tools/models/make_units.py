@@ -1,8 +1,8 @@
-"""Writes both ROTHR sites: the models (make_models.py) and the unit files in mod/land_units that use them."""
+"""Writes both ROTHR sites: the models (make_models.py) and the unit files in src/ROTHR/mod/land_units that use them."""
 import os
 import make_models
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mod", "land_units")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "ROTHR", "mod", "land_units")
 
 def unit(name, site, radar):
     boxes = site["boxes"]
