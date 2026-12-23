@@ -4,7 +4,7 @@ AN/TPS-71 is a Relocatable Over-The-Horizon Radar capable of detecting aircraft 
 
 It takes two sites, a transmitter and a receiver, located 92 to 185 km (50 to 100 nmi) apart.
 
-**What you need:** the mod loader Keel (Workshop 3835527459) and the mod [OTH (Over The Horizon)](https://github.com/OTH-SeaPower/Code), which has the code; this one brings the radar itself. Both are folders in
+**What you need:** the mod loader Keel (Workshop 3835527459) and the mod [Woodpecker](https://github.com/OTH-SeaPower/Code), which has the code; this one brings the radar itself. Both are folders in
 `Sea Power_Data\StreamingAssets`, and both have to be switched on. The Dynamic Campaign Mod, or its fork Pacific 2027, is optional, but without it the radar has nothing to do.
 
 **In missions:** place `AN/TPS-71 ROTHR Transmitter` and `AN/TPS-71 ROTHR Receiver` as land units. They are buildings to defend or to attack: the radar itself works in campaigns only. In a single mission, this is largely a vestigial unit.
@@ -50,13 +50,13 @@ The tab says in plain words how it is now and hour by hour for the next day; the
   (white line: how far it would see without them).
 - Click an hour under the chart, or `Play` and `Now`. The mouse on the chart reads the place under it. Contacts stay where they are now.
 
-Where the model of the ionosphere comes from is in [OTH's README](https://github.com/OTH-SeaPower/Code#where-the-model-comes-from).
+Where the model of the ionosphere comes from is in [Woodpecker's README](https://github.com/OTH-SeaPower/Code#where-the-model-comes-from).
 
 ## In this repository
 
 | Path | What |
 |---|---|
-| `mods/rothr/` | The mod, ready to copy: units, sensor, texts, models, and `oth/rothr.ini`, which tells OTH about the radar ([how](https://github.com/OTH-SeaPower/Code/blob/main/docs/radar-files.md)). No code |
+| `mods/rothr/` | The mod, ready to copy: units, sensor, texts, models, and `oth/rothr.ini`, which tells Woodpecker about the radar ([how](https://github.com/OTH-SeaPower/Code/blob/main/docs/radar-files.md)). No code |
 | `tools/models/` | `python tools/models/make_units.py` makes the models, their texture and the unit files. Change them there, not by hand |
 | `tools/deploy.ps1` | Copies the mod into the game, which has to be closed |
 
