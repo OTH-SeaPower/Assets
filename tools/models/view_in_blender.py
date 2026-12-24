@@ -1,22 +1,22 @@
 """Opens a site in Blender with its texture, in metres, its wreck and the version for afar hidden (the eye in the outliner shows them). Saves nothing.
 
-    blender --python tools/models/view_in_blender.py -- tx                              the ROTHR, or rx
-    blender --python tools/models/view_in_blender.py -- tx mods/rothr/container/container    any other: its folder and name, without _tx
+    blender --python tools/models/view_in_blender.py -- container rx      a radar's folder in mod/assets/oth, and tx or rx; else the ROTHR's tx
 """
 import os, sys
 import bpy
 
-UNIT = 67.2  # metres in one unit of the game, as in make_models.py
-FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "mods", "rothr", "rothr")
+UNIT = 67.2  # metres in one unit of the game, as in common.py
+MODELS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "mod", "assets", "oth")
 given = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-site = given[0] if given else "tx"
-name = os.path.abspath(given[1] if len(given) > 1 else os.path.join(FOLDER, "rothr"))
+radar = given[0] if given else "rothr"
+site = given[1] if len(given) > 1 else "tx"
+name = os.path.abspath(os.path.join(MODELS, radar, radar))
 
 for thing in list(bpy.data.objects):  # the start-up cube, lamp and camera
     bpy.data.objects.remove(thing)
 bpy.ops.wm.obj_import(filepath=f"{name}_{site}.obj", global_scale=UNIT)
 
-material = bpy.data.materials.new("rothr")
+material = bpy.data.materials.new(radar)
 material.use_nodes = True
 picture = material.node_tree.nodes.new("ShaderNodeTexImage")
 picture.image = bpy.data.images.load(name + ".png")

@@ -1,4 +1,4 @@
-# Made by make_container.py
+# Made by container.py
 mtllib container.mtl
 usemtl container
 o antennas_1

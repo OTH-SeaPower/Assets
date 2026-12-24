@@ -1,10 +1,10 @@
-[h1]Over The Horizon Pack[/h1]
+[h1]Over The Horizon Asset Pack[/h1]
 
 [i]Two buildings and a dream.[/i]
 
-Land-based radars that see ships and aircraft far beyond the horizon. First in the pack: the American [b]AN/TPS-71 ROTHR[/b].
+Land-based radars that see ships and aircraft far beyond the horizon. In the pack: the American [b]AN/TPS-71 ROTHR[/b] and the Russian [b]29B6 Container[/b].
 
-[b]The radar works in campaigns of the Dynamic Campaign Mod or Pacific 2027 only.[/b] In single missions its two sites are buildings to defend or to attack, and there is no radar to switch on.
+[b]On its own, this pack adds buildings[/b] to place in missions, to defend or to attack. There is no radar to switch on. [b]The radars work in campaigns only[/b], with the mod Woodpecker and the Dynamic Campaign Mod or Pacific 2027.
 
 [h2]AN/TPS-71 ROTHR[/h2]
 [list]
@@ -13,6 +13,13 @@ Land-based radars that see ships and aircraft far beyond the horizon. First in t
 [*]Takes two sites, a transmitter and a receiver, 50 to 100 nmi apart. Lose either one and it goes blind, unless a spare receiver is in reach.
 [*]120 points and 7 days for both, in the Defences tab of a base whose side includes the US.
 [*]The direction is permanent, so aim well.
+[/list]
+
+[h2]29B6 Container[/h2]
+[list]
+[*]Sees aircraft and ships from about 490 to 1,620 nmi away, in a fixed 240° sector.
+[*]Its transmitter and receiver stand 8 to 165 nmi apart.
+[*]For campaigns from 2013 on, at bases whose side includes Russia. Same price and time as the ROTHR.
 [/list]
 
 [h2]What to expect[/h2]
@@ -25,12 +32,12 @@ Land-based radars that see ships and aircraft far beyond the horizon. First in t
 [/list]
 
 [h2]What you need[/h2]
+Nothing but the game, for the buildings. For working radars in campaigns:
 [list]
-[*][b]Keel[/b], the mod loader
-[*][b]Woodpecker[/b], which has the code
+[*][b]Woodpecker[/b], which has the code, and the mod loader [b]Keel[/b] that it needs
 [*][b]Dynamic Campaign Mod[/b] or [b]Pacific 2027[/b]
 [/list]
-Switch on both this pack and Woodpecker. Made for Sea Power 0.9.3.
+Made for Sea Power 0.9.3.
 
 [h2]Before you remove it[/h2]
 Sell your radar sites in the campaign first. A saved campaign keeps naming them.

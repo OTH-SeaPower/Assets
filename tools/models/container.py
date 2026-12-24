@@ -1,4 +1,4 @@
-"""Builds both sites of the Russian 29B6 Container, in mods/rothr/container, and their unit files in mods/rothr/land_units.
+"""Builds both sites of the Russian 29B6 Container, in mod/assets/oth/container, and their unit files in mod/land_units.
 
 MEASURED on satellite pictures (53.984 N 43.843 E and 53.883 N 43.993 E), to about 5 %:
   receiver: a triangle of three rows of masts, 7 m apart, 14 m towards the ends; walkway, roads, huts, the U-shaped main building
@@ -12,26 +12,25 @@ ESTIMATED: heights of the towers (shadows give their proportions, the tallest is
 A campaign keeps its land units only 740 m apart, so both are cut down in NUMBER, never in size: 63 of 144 masts in a row, 5 of 9 towers
 in a group. z is the middle of the sector.
 """
-import math, os, random
-import make_models as m
-import make_units
-from make_models import GROUND, add, mix, pole, shelter, building
-
-m.CELLS[:] = ["steel", "white", "green", "concrete", "red", "maroon", "asphalt", "soil",
-              "wall", "pipe", "dark", "burnt", "scorched", "gravel", "vent", "wire"]
-m.BASE.update(red=(176, 52, 44), maroon=(112, 40, 44), wall=(196, 204, 170), soil=(128, 104, 78), asphalt=(112, 108, 104))
-m.ROUGH.update(red=10, maroon=9)
+import math, random
+from common import FAR, GROUND, Site as Shapes, build, building, mix, shelter
 
 MASTS_END, MASTS_MID = 5, 53     # in a row: at 14 m on either end, at 7 m between them (real: about 14 and 116)
-OUT = os.path.join(os.path.dirname(m.OUT), "container")
-FAR = "_lod1"                    # what is shown past LOD_NM: posts for lattice masts, no cross-arms and hardly a wire
-LOD_NM = 1.0
 TOWERS = 5                       # in a group (real: 9)
 BANDS = ((.4, "white"), (.6, "red"), (.8, "white"), (1, "red"))   # of a mast, from the ground up
 GROUPS = ((8.1, 21), (24.3, 34), (11.3, 25), (15.8, 32))   # spacing and height, from the middle of the star outwards
 
-class Site(m.Site):
+RADAR = dict(name="container", unit="wp_radar_29b6_", tag="29B6 Container", tacview="29B6 Container", nation="Soviet", lod=1.0,
+             areas=dict(Frontal=3400, Side=3400, Bottom=4100), volume=11500)
+COLOURS = dict(red=(176, 52, 44), maroon=(112, 40, 44), wall=(196, 204, 170), soil=(128, 104, 78), asphalt=(112, 108, 104))   # its own, or unlike the common ones
+ROUGH = dict(red=10, maroon=9)
+
+class Site(Shapes):
     """Things can be built in a frame of their own: turned, and moved from the middle."""
+    material = "container"
+    cells = ["steel", "white", "green", "concrete", "red", "maroon", "asphalt", "soil",
+             "wall", "pipe", "dark", "burnt", "scorched", "gravel", "vent", "wire"]
+
     def __init__(self):
         super().__init__()
         self.frame = None
@@ -45,32 +44,12 @@ class Site(m.Site):
         super().face(part, points, cell, uvs)
         self.move = keep
 
-    material = "container"
-
     def post(self, part, base, height, wide, full, y0=0.0):
         """A mast from afar: thinner than its lattice, which is mostly air."""
         cuts = [y0] + [share * full for share, _ in BANDS if y0 < share * full < height - .1] + [height]
         for lo, hi in zip(cuts, cuts[1:]):
             colour = next(c for share, c in BANDS if hi <= share * full + .01)
             self.tube(part, (base[0], base[1] + lo, base[2]), (base[0], base[1] + hi, base[2]), .15 + .05 * wide, cell=colour)
-
-    def write(self, path, dx, dz):
-        """As the ROTHR's, but corners and directions that come again are written once: these files are large."""
-        with open(path, "w", newline="\n") as f:
-            f.write(f"# Made by make_container.py\nmtllib {self.material}.mtl\nusemtl {self.material}\n")
-            seen = {"v": {}, "vt": {}, "vn": {}}
-            def number(kind, text):
-                known = seen[kind]
-                if text not in known:
-                    known[text] = len(known) + 1
-                    f.write(f"{kind} {text}\n")
-                return known[text]
-            for part, faces in self.faces.items():
-                f.write(f"o {part}\n")
-                for points, normal, uvs in faces:
-                    n = number("vn", "%.3f %.3f %.3f" % normal)
-                    corners = [f"{number('v', '%.5f %.5f %.5f' % ((p[0] - dx) / m.UNIT, p[1] / m.UNIT, (p[2] - dz) / m.UNIT))}/{number('vt', '%.4f %.4f' % t)}/{n}" for p, t in zip(points, uvs)]
-                    f.write("f " + " ".join(corners) + "\n")
 
     def look(self, x, z, degrees):
         """From here on z points to `degrees`, clockwise from the middle of the sector, and 0, 0 is at x, z."""
@@ -257,31 +236,4 @@ def transmitter():
     shapes.update(building=(0, -30, 52, 11, 13, 0), building_2=(-19.5, -10.5, 13, 11, 26, 0), building_3=(19.5, -10.5, 13, 11, 26, 0), shelters=(-30, 20.5, 17, 5.5, 24, 0))
     return s, shapes
 
-RADAR = dict(tag="29B6 Container", tacview="29B6 Container", folder="container", model="container", nation="Soviet", lod=LOD_NM,
-             areas=dict(Frontal=3400, Side=3400, Bottom=4100), volume=11500)
-
-def build():
-    """Writes the models and returns, per site, its size, boxes and parts, in units of the game."""
-    os.makedirs(OUT, exist_ok=True)
-    m.png(os.path.join(OUT, "container.png"), m.texture(), m.CELL * m.GRID, 3)
-    m.mtl(OUT, "container")
-    with open(os.path.join(OUT, "container_mat.ini"), "w", newline="\n") as f:       # dull everywhere, like the ROTHR
-        f.write("[Shader]\nPath=Marmoset/Bumped Specular IBL\n\n[Textures]\n_MainTex=container/container.png\n_SpecTex=rothr/rothr_spec.png\n")
-    sites = {}
-    for name, make in (("tx", transmitter), ("rx", receiver)):
-        s, shapes = make()
-        for part in ("site", "site_d"): s.faces[part + FAR] = s.faces[part]
-        (x0, x1), (y0, y1), (z0, z1) = s.bounds()
-        dx, dz = (x0 + x1) / 2, (z0 + z1) / 2
-        reach = max(math.hypot(p[0] - dx, p[2] - dz) for faces in s.faces.values() for f in faces for p in f[0])
-        s.write(os.path.join(OUT, f"container_{name}.obj"), dx, dz)
-        boxes = {k: (*(v / m.UNIT for v in (x - dx, GROUND + h / 2, z - dz, w, h, d)), turn) for k, (x, z, w, h, d, turn) in shapes.items()}
-        parts = [p for p in s.faces if p.startswith("antennas") and not p.endswith(("_d", FAR))]
-        sites[name] = dict(width=(x1 - x0) / m.UNIT, depth=(z1 - z0) / m.UNIT, boxes=boxes, parts=parts)
-        count = lambda end: sum(len(f[0]) - 2 for p, fs in s.faces.items() if p.endswith(end) for f in fs)
-        far, wreck, wreck_far = count(FAR) - count("_d" + FAR), count("_d"), count("_d" + FAR)
-        print(f"container_{name}: {x1 - x0:.0f} x {z1 - z0:.0f} m, {y1:.1f} m tall, {reach:.0f} m to its farthest corner; triangles near {count('') - far - wreck - wreck_far:,}, far {far:,}, wreck {wreck:,} and {wreck_far:,}")
-    return sites
-
-if __name__ == "__main__":
-    for name, site in build().items(): make_units.write({name: site}, "wp_radar_29b6_", dict(RADAR, parts=site["parts"]))
+if __name__ == "__main__": build(RADAR, Site, transmitter, receiver, COLOURS, ROUGH)
