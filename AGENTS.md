@@ -1,0 +1,12 @@
+# Over The Horizon Asset Pack
+
+Radar sites for Sea Power: units, models and texts, no code. The code mod is [OTH-SeaPower/Code](https://github.com/OTH-SeaPower/Code), cloned as `Code` beside this folder. Its tests read `mod/`.
+
+- `mod/` is what players get, and nothing else.
+- Models, textures and unit files are made by `tools/models/rothr.py` and `container.py`. Change the script, not the files it makes.
+- After a change in `mod/`, run the code mod's tests: `powershell -File ../Code/tools/run-tests.ps1`.
+- The files in `mod/oth/` keep their names for good: saved campaigns know a radar by them. What goes in them: [radar-files.md](https://github.com/OTH-SeaPower/Code/blob/main/docs/radar-files.md).
+- A unit's name in `mod/language_en/land_units_names.ini` has to match `FullName` in its radar's file, with ` Transmitter` or ` Receiver` after it.
+- `tools/deploy.ps1` writes into the installed game. The game has to be closed, and whoever plays has to have saved: ask first.
+- A change that players notice gets a line in [CHANGELOG.md](CHANGELOG.md).
+- Commits and pull requests carry no line crediting Claude.
