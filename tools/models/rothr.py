@@ -3,6 +3,11 @@
 Laid out after the aerial photos in docs/Raytheon ROTHR data sheet (2004).pdf, with the sizes the Navy gave in the Federal
 Register of 25 May 1994 and 24 July 1995: 34 towers of 71 to 125 ft with 34 poles, and pairs of 19 ft poles. The spacing of
 the transmitter's towers and the sizes of the buildings are estimates from the photos.
+
+Facing where the radar looks (+z), +x is to the right in the game. Blender mirrors an .obj; view_in_blender.py turns it back.
+Transmitter, from the photo "Transmit Site" on page 4 of the data sheet: the short array, for high frequencies, is to the right of
+the tall one. The building and the shelters are behind the tall one, the shelters on the side of the short one.
+Slabs, connecting pipes and `shapes` (the boxes that get hit) are placed by hand: move them along with what they belong to.
 """
 import math, random
 from common import FT, GROUND, UNIT, Site as Shapes, add, build, building, cross, mix, mul, pole, shelter, sub, unit
@@ -57,7 +62,6 @@ def slab(s, x0, x1, z0, z1, cell, tile, rng, burns, top=GROUND):
             for k in range(14): s.face("site_d", [(x, top + y + i * .002, z), edge[k], edge[(k + 1) % 14]], burn, [(.5, .5), (.2, .9), (.8, .9)])
 
 # ---- The transmitter: two arrays end to end, a tall one for low frequencies and a short one for high
-
 def transmitter():
     s, rng = Site(), random.Random(71)
     count, front = 17, 40.0      # towers in each array; both rows of poles stand at z = front
@@ -116,10 +120,10 @@ def transmitter():
     for part in ("site", "site_d"):
         for x, z, w, d in ((-95, -39, .6, 14), (-40, -39, .6, 14), (15, -32.5, 110, .6), (69.5, -23, .6, 19.5)): s.box(part, x, GROUND, z, w, .5, d, "pipe", tile=26)
     slab_z = -52
-    for i in range(14): shelter(s, rng, -104 + i * 3.4, slab_z)
-    building(s, rng, -34, -60, 24, 6, 25, "white", 4, 2)
-    for i in range(3): shelter(s, rng, -112 + i * 5, -72, cell="pipe" if i == 1 else "green")
-    shapes = {"building": (-34, -60, 24, 6.5, 25), "shelters": (-81.9, slab_z, 46.7, 3.2, 7),
+    for i in range(14): shelter(s, rng, -67.5 + i * 3.4, slab_z)
+    building(s, rng, -93, -60, 24, 6, 25, "white", 4, 2)
+    for i in range(3): shelter(s, rng, -60 + i * 5, -72, cell="pipe" if i == 1 else "green")
+    shapes = {"building": (-93, -60, 24, 6.5, 25), "shelters": (-45.4, slab_z, 46.7, 3.2, 7),
               "array": (low["x"], low["back"], 16 * low["step"] + 2, low["tower"], 3), "array_2": (high["x"], high["back"], 16 * high["step"] + 2, high["tower"], 3)}
     return s, shapes
 

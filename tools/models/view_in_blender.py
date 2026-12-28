@@ -1,9 +1,11 @@
 """Opens a site in Blender with its texture, in metres, its wreck and the version for afar hidden (the eye in the outliner shows them). Saves nothing.
+Blender takes an .obj for the mirror image of what the game does, so it is mirrored back here.
 
     blender --python tools/models/view_in_blender.py -- container rx      a radar's folder in mod/assets/oth, and tx or rx; else the ROTHR's tx
 """
 import os, sys
 import bpy
+from mathutils import Matrix
 
 UNIT = 67.2  # metres in one unit of the game, as in common.py
 MODELS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "mod", "assets", "oth")
@@ -24,6 +26,7 @@ shader = next(n for n in material.node_tree.nodes if n.type == "BSDF_PRINCIPLED"
 shader.inputs["Roughness"].default_value = 0.8
 material.node_tree.links.new(picture.outputs["Color"], shader.inputs["Base Color"])
 for thing in bpy.data.objects:
+    thing.matrix_world = Matrix.Diagonal((-1, 1, 1, 1)) @ thing.matrix_world  # as the game shows it
     thing.data.materials.clear()
     thing.data.materials.append(material)
     thing.hide_set(("_d" in thing.name or "_lod" in thing.name))
