@@ -5,3 +5,9 @@ docs/*.pdf
 
 # Notes for Claude Code, kept on this computer only
 CLAUDE.md
+
+# Notes the VS Code extension Sea Power INI keeps beside a model: the order of its meshes, tags, export settings
+*.meshes.yaml
+
+# VS Code settings and tasks, with paths of this computer
+.vscode/
