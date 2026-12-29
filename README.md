@@ -30,7 +30,8 @@ In a campaign's battles, both sites stand on the flattest open ground within 15 
 |---|---|
 | `mod/` | What players get, and nothing else: units, sensors, texts, and `oth/*.ini`, which tell Woodpecker about the radars ([how](https://github.com/OTH-SeaPower/Code/blob/main/docs/radar-files.md)). No code |
 | `mod/assets/oth/` | The models and textures, a folder for each radar, and `shared/` for what they have in common |
-| `tools/models/` | A script for each radar makes its models, texture and unit files: `python tools/models/rothr.py`, `container.py`. Change them there, not by hand. `common.py` has what they share, `view_in_blender.py` opens a model in Blender |
+| `tools/models/` | A script for each radar makes its models, texture and unit files: `python tools/models/rothr.py`, `container.py`. Change them there, not by hand. `common.py` has what they share, `view_in_blender.py` opens a model in Blender. `overlaps.py` finds faces that lie in the same place and would flicker; `overlaps_accepted.json` lists those that may stay, and why |
+| `tests/` | `python -m unittest discover tests` checks the models for new overlaps, as GitHub does. `manual/` has the sheets for tests in the game |
 | `tools/deploy.ps1` | Copies the mod into the game, as `StreamingAssets\OverTheHorizonPack`. The game has to be closed |
 
 What changed: [CHANGELOG.md](CHANGELOG.md).

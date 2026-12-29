@@ -1,0 +1,27 @@
+# Builds every radar's models and looks for faces that overlap: tests/test_overlaps.py. Needs nothing but Python
+name: Models
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: models-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: No new overlaps
+        run: python -m unittest discover -v tests

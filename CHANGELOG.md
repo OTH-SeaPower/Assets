@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- ROTHR: the corners of the flat roofs and the pipes that cross no longer flicker, and the boxes on the roofs no longer stand in each other
+
 ## 0.1.0
 
 First version: the AN/TPS-71 ROTHR in missions and in the campaigns of the Dynamic Campaign Mod and Pacific 2027.
