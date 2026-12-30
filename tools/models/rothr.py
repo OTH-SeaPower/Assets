@@ -31,7 +31,7 @@ class Site(Shapes):
                 f.write(f"o {part}\n")
                 for points, normal, uvs in faces:
                     for p in points: f.write("v %.6f %.6f %.6f\n" % ((p[0] - dx) / UNIT, p[1] / UNIT, (p[2] - dz) / UNIT))
-                    f.write("vn %.4f %.4f %.4f\n" % normal)
+                    f.write("vn %.4f %.4f %.4f\n" % tuple(round(c, 4) + 0.0 for c in normal))      # + 0.0: no -0.0000, which differs between computers
                     for t in uvs: f.write("vt %.5f %.5f\n" % t)
                 for i, (points, _, _) in enumerate(faces):
                     k = self._first[part][i]
@@ -47,7 +47,7 @@ class Site(Shapes):
 def slab(s, x0, x1, z0, z1, cell, tile, rng, burns, top=GROUND):
     """Ground, and its wreck with burn marks."""
     for part in ("site", "site_d"):
-        s.box(part, (x0 + x1) / 2, -2, (z0 + z1) / 2, x1 - x0, 2 + top - .02, z1 - z0, cell, "dark", 60)   # its sides
+        s.box(part, (x0 + x1) / 2, -2, (z0 + z1) / 2, x1 - x0, 2 + top, z1 - z0, cell, tile=60, lid=False)   # its sides
         nx, nz = max(1, round((x1 - x0) / tile)), max(1, round((z1 - z0) / tile))
         for i in range(nx):
             for j in range(nz):
@@ -118,7 +118,7 @@ def transmitter():
             s.move = None
     # The feed lines run from the transmitters, one shelter to each pair of antennas, beside the building.
     for part in ("site", "site_d"):
-        for x, z, w, d in ((-95, -39, .6, 14), (-40, -39, .6, 14), (15, -32.5, 110, .6), (69.5, -23, .6, 19.5)): s.box(part, x, GROUND, z, w, .5, d, "pipe", tile=26)
+        for x, z, w, d in ((-95, -39, .6, 14), (-40, -39.4, .6, 13.2), (14.85, -32.5, 110.3, .6), (69.5, -22.725, .6, 18.95)): s.box(part, x, GROUND, z, w, .56, d, "pipe", tile=26)
     slab_z = -52
     for i in range(14): shelter(s, rng, -67.5 + i * 3.4, slab_z)
     building(s, rng, -93, -60, 24, 6, 25, "white", 4, 2)

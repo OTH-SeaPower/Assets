@@ -5,7 +5,7 @@ and "name_lod1" is what is shown from afar. The game levels the ground around a 
 
 A radar's script has a Site with its cells, a function for each of its two sites, and calls build().
 """
-import math, os, random, struct, zlib
+import math, os, random, struct, sys, zlib
 
 UNIT = 67.2                      # metres in one unit of the game
 FT = 0.3048
@@ -74,6 +74,7 @@ class Site:
 
     def __init__(self):
         self.faces, self.move = {}, None
+        self.made = {}               # by part, what made each of its faces, for overlaps.py: "building concrete"
 
     def face(self, part, points, cell, uvs):
         """Corners in the order that puts the front on the side of cross(b - a, c - a)."""
@@ -84,6 +85,9 @@ class Site:
         at = lambda t: pad + t * (1 - 2 * pad)
         uvs = [((c % GRID + at(u)) / GRID, 1 - (c // GRID + 1 - at(v)) / GRID) for u, v in uvs]
         self.faces.setdefault(part, []).append((points, unit(normal), uvs))
+        by = sys._getframe(1)
+        while by.f_code.co_name in ("face", "panel", "box", "ring", "tube"): by = by.f_back
+        self.made.setdefault(part, []).append(f"{by.f_code.co_name} {cell}")
 
     def panel(self, part, corner, u, v, cell, tile):
         """A flat rectangle, cut into tiles so its texture repeats."""
@@ -95,15 +99,21 @@ class Site:
                 self.face(part, [p(i, j), p(i + 1, j), p(i + 1, j + 1), p(i, j + 1)], cell,
                           [(0, 0), (min(1, lu / nu / tile), 0), (min(1, lu / nu / tile), min(1, lv / nv / tile)), (0, min(1, lv / nv / tile))])
 
-    def box(self, part, x, y, z, w, h, d, side, top=None, tile=6.0):
-        """Centred on x and z, standing on y. No underside."""
+    def box(self, part, x, y, z, w, h, d, side, top=None, tile=6.0, lid=True):
+        """Centred on x and z, standing on y. No underside; lid=False leaves out the top, for a box that something covers."""
         x0, x1, z0, z1 = x - w / 2, x + w / 2, z - d / 2, z + d / 2
         up = (0, h, 0)
         self.panel(part, (x1, y, z1), (0, 0, -d), up, side, tile)
         self.panel(part, (x0, y, z0), (0, 0, d), up, side, tile)
         self.panel(part, (x0, y, z1), (w, 0, 0), up, side, tile)
         self.panel(part, (x1, y, z0), (-w, 0, 0), up, side, tile)
-        self.panel(part, (x0, y + h, z1), (w, 0, 0), (0, 0, -d), top or side, tile)
+        if lid: self.panel(part, (x0, y + h, z1), (w, 0, 0), (0, 0, -d), top or side, tile)
+
+    def ring(self, part, x, y, z, w, h, d, thick, cell):
+        """Four walls centred on the edges of a w x d rectangle. They meet at the corners without sharing any."""
+        for side in (1, -1):
+            self.box(part, x, y, z + side * d / 2, w + thick, h, thick, cell)
+            self.box(part, x + side * w / 2, y, z, thick, h, d - thick, cell)
 
     def tube(self, part, a, b, ra, rb=None, sides=3, cell="steel", cap=False):
         rb = ra if rb is None else rb
@@ -173,10 +183,15 @@ def building(s, rng, x, z, w, h, d, wall, vents, doors, pitched=False, roof="whi
             s.face(p, [(g, y + h, z + side * d / 2), (g, y + h, z - side * d / 2), (g, y + h + rise * .97, z)], wall, [(0, 0), (1, 0), (.5, .3)])
     else:
         s.box(p, x, y, z, w, h, d, wall, "roof")
-        for a, b, c, e in ((x, z + d / 2, w + .5, .5), (x, z - d / 2, w + .5, .5), (x + w / 2, z, .5, d), (x - w / 2, z, .5, d)):
-            s.box(p, a, y + h - .3, b, c, .9, e, "concrete")
+        s.ring(p, x, y + h - .3, z, w, .9, d, .5, "concrete")
+        placed, own = [], random.Random(f"{x} {z}")     # its own dice, so that another try moves nothing else
         for i in range(vents):
-            s.box(p, x + (rng.random() - .5) * w * .7, y + h, z + (rng.random() - .5) * d * .7, 2.4, 1.5, 1.8, "vent", tile=2.4)
+            at, tries = ((rng.random() - .5) * w * .7, (rng.random() - .5) * d * .7), 0
+            while any(abs(at[0] - a) < 2.6 and abs(at[1] - b) < 2.0 for a, b in placed):
+                at, tries = ((own.random() - .5) * w * .7, (own.random() - .5) * d * .7), tries + 1
+                if tries > 1000: raise ValueError(f"No room for {vents} vents on a roof of {w} x {d} m")
+            placed.append(at)
+            s.box(p, x + at[0], y + h, z + at[1], 2.4, 1.5, 1.8, "vent", tile=2.4)
     for i in range(doors):
         s.panel(p, (x - w / 2 + (i + .5) * w / doors - 1.1, y, z + d / 2 + .06), (2.2, 0, 0), (0, 2.6, 0), "dark", 4)
     # The wreck: what is left of the walls, around rubble.
@@ -350,10 +365,12 @@ def build(radar, site, transmitter, receiver, colours={}, rough={}):
     with open(os.path.join(folder, name + "_mat.ini"), "w", newline="\n") as f:
         f.write(f"[Shader]\nPath=Marmoset/Bumped Specular IBL\n\n[Textures]\n_MainTex=assets/oth/{name}/{name}.png\n_SpecTex=assets/oth/shared/dull_spec.png\n")
     mtl(folder, name)
+    import overlaps              # here, as it needs this file itself
+    known, bad = overlaps.accepted(), 0
     for half, make in (("tx", transmitter), ("rx", receiver)):
         s, shapes = make()
         if radar["lod"]:
-            for part in ("site", "site_d"): s.faces[part + FAR] = s.faces[part]
+            for part in ("site", "site_d"): s.faces[part + FAR], s.made[part + FAR] = s.faces[part], s.made[part]
         (x0, x1), (y0, y1), (z0, z1) = s.bounds()
         dx, dz = (x0 + x1) / 2, (z0 + z1) / 2
         s.write(os.path.join(folder, f"{name}_{half}.obj"), dx, dz)
@@ -369,3 +386,5 @@ def build(radar, site, transmitter, receiver, colours={}, rough={}):
         far, wreck, wreck_far = count(FAR), count("_d"), count("_d" + FAR)
         reach = max(math.hypot(p[0] - dx, p[2] - dz) for faces in s.faces.values() for f in faces for p in f[0])
         print(f"{name}_{half}: {x1 - x0:.0f} x {z1 - z0:.0f} m, {y1:.1f} m tall, {reach:.0f} m to its farthest corner; triangles near {count('') - far - wreck:,}, far {far - wreck_far:,}, wreck {wreck:,} and {wreck_far:,}")
+        bad += overlaps.report(f"{name}_{half}", overlaps.new(overlaps.groups(s, bool(radar["lod"])), known.get(f"{name}_{half}", [])))
+    if bad: raise SystemExit("The files are written, but faces overlap: see OVERLAP above, and overlaps.py")

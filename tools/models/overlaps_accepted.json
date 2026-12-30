@@ -1,0 +1,813 @@
+{
+ "rothr_tx": [
+  {
+   "seen": "near",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas: lattice steel",
+    "antennas: lattice steel"
+   ],
+   "pairs": 1530,
+   "area": 18.96,
+   "why": "Braces of a lattice end inside its legs"
+  },
+  {
+   "seen": "near",
+   "apart": "under 1 cm",
+   "faces": [
+    "antennas: transmitter wire",
+    "antennas: transmitter wire"
+   ],
+   "pairs": 38,
+   "area": 0.51,
+   "why": "The lower ends of guy wires, in the ground"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_d: lattice steel",
+    "antennas_d: lattice steel"
+   ],
+   "pairs": 1160,
+   "area": 14.34,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "site_d: slab burnt",
+    "site_d: slab burnt"
+   ],
+   "pairs": 72,
+   "area": 35.63,
+   "why": "To fix: burn marks lie on each other, one height for each"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "site_d: slab burnt",
+    "site_d: slab scorched"
+   ],
+   "pairs": 108,
+   "area": 96.85,
+   "why": "To fix: burn marks lie on each other, one height for each"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "site_d: slab scorched",
+    "site_d: slab scorched"
+   ],
+   "pairs": 193,
+   "area": 403.68,
+   "why": "To fix: burn marks lie on each other, one height for each"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "site_d: slab burnt",
+    "site_d: slab burnt"
+   ],
+   "pairs": 22,
+   "area": 11.35,
+   "why": "To fix: burn marks lie on each other, one height for each"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "site_d: slab scorched",
+    "site_d: slab scorched"
+   ],
+   "pairs": 281,
+   "area": 677.93,
+   "why": "To fix: burn marks lie on each other, one height for each"
+  }
+ ],
+ "rothr_rx": [
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "site_d: building brick",
+    "site_d: building burnt"
+   ],
+   "pairs": 1,
+   "area": 2.66,
+   "why": "To fix: rubble and what is left of the walls stand in each other"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "site_d: slab burnt",
+    "site_d: slab burnt"
+   ],
+   "pairs": 104,
+   "area": 19.59,
+   "why": "To fix: burn marks lie on each other, one height for each"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "site_d: slab burnt",
+    "site_d: slab scorched"
+   ],
+   "pairs": 21,
+   "area": 8.91,
+   "why": "To fix: burn marks lie on each other, one height for each"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "site_d: slab scorched",
+    "site_d: slab scorched"
+   ],
+   "pairs": 174,
+   "area": 137.51,
+   "why": "To fix: burn marks lie on each other, one height for each"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "site_d: slab burnt",
+    "site_d: slab burnt"
+   ],
+   "pairs": 53,
+   "area": 8.07,
+   "why": "To fix: burn marks lie on each other, one height for each"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "site_d: slab scorched",
+    "site_d: slab scorched"
+   ],
+   "pairs": 99,
+   "area": 95.46,
+   "why": "To fix: burn marks lie on each other, one height for each"
+  }
+ ],
+ "container_tx": [
+  {
+   "seen": "near",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_1: truss red",
+    "antennas_1: truss red"
+   ],
+   "pairs": 210,
+   "area": 2.56,
+   "why": "Braces of a lattice end inside its legs"
+  },
+  {
+   "seen": "near",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_1: truss red",
+    "antennas_1: truss white"
+   ],
+   "pairs": 84,
+   "area": 1.04,
+   "why": "Braces of a lattice end inside its legs"
+  },
+  {
+   "seen": "near",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_1: truss white",
+    "antennas_1: truss white"
+   ],
+   "pairs": 252,
+   "area": 3.07,
+   "why": "Braces of a lattice end inside its legs"
+  },
+  {
+   "seen": "near",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_2: truss red",
+    "antennas_2: truss red"
+   ],
+   "pairs": 210,
+   "area": 2.56,
+   "why": "Braces of a lattice end inside its legs"
+  },
+  {
+   "seen": "near",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_2: truss red",
+    "antennas_2: truss white"
+   ],
+   "pairs": 84,
+   "area": 1.04,
+   "why": "Braces of a lattice end inside its legs"
+  },
+  {
+   "seen": "near",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_2: truss white",
+    "antennas_2: truss white"
+   ],
+   "pairs": 252,
+   "area": 3.07,
+   "why": "Braces of a lattice end inside its legs"
+  },
+  {
+   "seen": "near",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_3: truss red",
+    "antennas_3: truss red"
+   ],
+   "pairs": 210,
+   "area": 2.56,
+   "why": "Braces of a lattice end inside its legs"
+  },
+  {
+   "seen": "near",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_3: truss red",
+    "antennas_3: truss white"
+   ],
+   "pairs": 84,
+   "area": 1.04,
+   "why": "Braces of a lattice end inside its legs"
+  },
+  {
+   "seen": "near",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_3: truss white",
+    "antennas_3: truss white"
+   ],
+   "pairs": 252,
+   "area": 3.07,
+   "why": "Braces of a lattice end inside its legs"
+  },
+  {
+   "seen": "near",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_4: truss red",
+    "antennas_4: truss red"
+   ],
+   "pairs": 210,
+   "area": 2.56,
+   "why": "Braces of a lattice end inside its legs"
+  },
+  {
+   "seen": "near",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_4: truss red",
+    "antennas_4: truss white"
+   ],
+   "pairs": 84,
+   "area": 1.04,
+   "why": "Braces of a lattice end inside its legs"
+  },
+  {
+   "seen": "near",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_4: truss white",
+    "antennas_4: truss white"
+   ],
+   "pairs": 252,
+   "area": 3.07,
+   "why": "Braces of a lattice end inside its legs"
+  },
+  {
+   "seen": "near",
+   "apart": "under 1 cm",
+   "faces": [
+    "antennas_1: transmitter wire",
+    "antennas_1: transmitter wire"
+   ],
+   "pairs": 32,
+   "area": 0.18,
+   "why": "Thin wires that meet"
+  },
+  {
+   "seen": "near",
+   "apart": "under 1 cm",
+   "faces": [
+    "antennas_2: transmitter wire",
+    "antennas_2: transmitter wire"
+   ],
+   "pairs": 9,
+   "area": 0.04,
+   "why": "Thin wires that meet"
+  },
+  {
+   "seen": "near",
+   "apart": "under 1 cm",
+   "faces": [
+    "antennas_3: transmitter wire",
+    "antennas_3: transmitter wire"
+   ],
+   "pairs": 32,
+   "area": 0.18,
+   "why": "Thin wires that meet"
+  },
+  {
+   "seen": "near",
+   "apart": "under 1 cm",
+   "faces": [
+    "antennas_4: transmitter wire",
+    "antennas_4: transmitter wire"
+   ],
+   "pairs": 9,
+   "area": 0.04,
+   "why": "Thin wires that meet"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_1_d: truss red",
+    "antennas_1_d: truss red"
+   ],
+   "pairs": 188,
+   "area": 2.28,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_1_d: truss red",
+    "antennas_1_d: truss white"
+   ],
+   "pairs": 76,
+   "area": 0.93,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_1_d: truss white",
+    "antennas_1_d: truss white"
+   ],
+   "pairs": 190,
+   "area": 2.3,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_2_d: truss red",
+    "antennas_2_d: truss red"
+   ],
+   "pairs": 182,
+   "area": 2.2,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_2_d: truss red",
+    "antennas_2_d: truss white"
+   ],
+   "pairs": 76,
+   "area": 0.91,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_2_d: truss white",
+    "antennas_2_d: truss white"
+   ],
+   "pairs": 214,
+   "area": 2.62,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_3_d: truss red",
+    "antennas_3_d: truss red"
+   ],
+   "pairs": 193,
+   "area": 2.34,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_3_d: truss red",
+    "antennas_3_d: truss white"
+   ],
+   "pairs": 69,
+   "area": 0.86,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_3_d: truss white",
+    "antennas_3_d: truss white"
+   ],
+   "pairs": 198,
+   "area": 2.38,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_4_d: truss red",
+    "antennas_4_d: truss red"
+   ],
+   "pairs": 188,
+   "area": 2.28,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_4_d: truss red",
+    "antennas_4_d: truss white"
+   ],
+   "pairs": 76,
+   "area": 0.93,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "antennas_4_d: truss white",
+    "antennas_4_d: truss white"
+   ],
+   "pairs": 213,
+   "area": 2.58,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "site_d: building burnt",
+    "site_d: building burnt"
+   ],
+   "pairs": 2,
+   "area": 7.09,
+   "why": "To fix: rubble and what is left of the walls stand in each other"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "site_d: building burnt",
+    "site_d: building concrete"
+   ],
+   "pairs": 1,
+   "area": 0.46,
+   "why": "To fix: rubble and what is left of the walls stand in each other"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "site_d: building burnt",
+    "site_d: building wall"
+   ],
+   "pairs": 1,
+   "area": 0.85,
+   "why": "To fix: rubble and what is left of the walls stand in each other"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "antennas_1_d: transmitter concrete",
+    "antennas_1_d: truss white"
+   ],
+   "pairs": 2,
+   "area": 0.11,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "antennas_1_d: truss red",
+    "antennas_1_d: truss red"
+   ],
+   "pairs": 3,
+   "area": 0.03,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "antennas_1_d: truss red",
+    "antennas_1_d: truss white"
+   ],
+   "pairs": 11,
+   "area": 0.04,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "antennas_1_d: truss white",
+    "antennas_1_d: truss white"
+   ],
+   "pairs": 112,
+   "area": 0.6,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "antennas_2_d: transmitter concrete",
+    "antennas_2_d: truss white"
+   ],
+   "pairs": 5,
+   "area": 0.39,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "antennas_2_d: truss red",
+    "antennas_2_d: truss red"
+   ],
+   "pairs": 2,
+   "area": 0.01,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "antennas_2_d: truss red",
+    "antennas_2_d: truss white"
+   ],
+   "pairs": 5,
+   "area": 0.04,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "antennas_2_d: truss white",
+    "antennas_2_d: truss white"
+   ],
+   "pairs": 64,
+   "area": 0.46,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "antennas_3_d: transmitter concrete",
+    "antennas_3_d: truss white"
+   ],
+   "pairs": 2,
+   "area": 0.05,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "antennas_3_d: truss red",
+    "antennas_3_d: truss white"
+   ],
+   "pairs": 7,
+   "area": 0.07,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "antennas_3_d: truss white",
+    "antennas_3_d: truss white"
+   ],
+   "pairs": 70,
+   "area": 0.44,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "antennas_4_d: transmitter concrete",
+    "antennas_4_d: truss white"
+   ],
+   "pairs": 1,
+   "area": 0.08,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "antennas_4_d: truss white",
+    "antennas_4_d: truss white"
+   ],
+   "pairs": 34,
+   "area": 0.2,
+   "why": "Braces of a lattice end inside its legs, and fallen masts lie on their foundations"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "site_d: building burnt",
+    "site_d: building burnt"
+   ],
+   "pairs": 19,
+   "area": 55.12,
+   "why": "To fix: rubble and what is left of the walls stand in each other"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "site_d: building burnt",
+    "site_d: building concrete"
+   ],
+   "pairs": 1,
+   "area": 0.04,
+   "why": "To fix: rubble and what is left of the walls stand in each other"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "site_d: building burnt",
+    "site_d: building wall"
+   ],
+   "pairs": 4,
+   "area": 24.55,
+   "why": "To fix: rubble and what is left of the walls stand in each other"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "site_d: building wall",
+    "site_d: building wall"
+   ],
+   "pairs": 10,
+   "area": 61.5,
+   "why": "To fix: rubble and what is left of the walls stand in each other"
+  }
+ ],
+ "container_rx": [
+  {
+   "seen": "near",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "site: hut concrete",
+    "site: road concrete"
+   ],
+   "pairs": 5,
+   "area": 0.61,
+   "why": "A path ends at a hut, 1 cm or more under the top of its base"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "site_d: building burnt",
+    "site_d: building burnt"
+   ],
+   "pairs": 1,
+   "area": 1.3,
+   "why": "To fix: rubble and what is left of the walls stand in each other"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "site_d: building burnt",
+    "site_d: building concrete"
+   ],
+   "pairs": 6,
+   "area": 22.85,
+   "why": "To fix: rubble and what is left of the walls stand in each other"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "site_d: building burnt",
+    "site_d: building wall"
+   ],
+   "pairs": 3,
+   "area": 3.64,
+   "why": "To fix: rubble and what is left of the walls stand in each other"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "site_d: building concrete",
+    "site_d: building wall"
+   ],
+   "pairs": 2,
+   "area": 2.19,
+   "why": "To fix: rubble and what is left of the walls stand in each other"
+  },
+  {
+   "seen": "wreck",
+   "apart": "1 to 3 cm",
+   "faces": [
+    "site_d: hut concrete",
+    "site_d: road concrete"
+   ],
+   "pairs": 5,
+   "area": 0.61,
+   "why": "A path ends at a hut, 1 cm or more under the top of its base"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "site_d: building burnt",
+    "site_d: building burnt"
+   ],
+   "pairs": 22,
+   "area": 57.89,
+   "why": "To fix: rubble and what is left of the walls stand in each other"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "site_d: building burnt",
+    "site_d: building wall"
+   ],
+   "pairs": 18,
+   "area": 55.11,
+   "why": "To fix: rubble and what is left of the walls stand in each other"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "site_d: building concrete",
+    "site_d: building concrete"
+   ],
+   "pairs": 1,
+   "area": 2.93,
+   "why": "To fix: rubble and what is left of the walls stand in each other"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "site_d: building concrete",
+    "site_d: building wall"
+   ],
+   "pairs": 1,
+   "area": 2.69,
+   "why": "To fix: rubble and what is left of the walls stand in each other"
+  },
+  {
+   "seen": "wreck",
+   "apart": "under 1 cm",
+   "faces": [
+    "site_d: building wall",
+    "site_d: building wall"
+   ],
+   "pairs": 9,
+   "area": 49.68,
+   "why": "To fix: rubble and what is left of the walls stand in each other"
+  }
+ ]
+}

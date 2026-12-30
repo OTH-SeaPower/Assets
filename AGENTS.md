@@ -4,6 +4,7 @@ Radar sites for Sea Power: units, models and texts, no code. The code mod is [OT
 
 - `mod/` is what players get, and nothing else.
 - Models, textures and unit files are made by `tools/models/rothr.py` and `container.py`. Change the script, not the files it makes.
+- After a change to a script in `tools/models/`: `python -m unittest discover tests`. Faces that overlap get fixed in the script; only what nobody can see, or what waits for a later fix, goes into `overlaps_accepted.json`, with the reason.
 - After a change in `mod/`, run the code mod's tests: `powershell -File ../Code/tools/run-tests.ps1`.
 - The files in `mod/oth/` keep their names for good: saved campaigns know a radar by them. What goes in them: [radar-files.md](https://github.com/OTH-SeaPower/Code/blob/main/docs/radar-files.md).
 - A unit's name in `mod/language_en/land_units_names.ini` has to match `FullName` in its radar's file, with ` Transmitter` or ` Receiver` after it.
